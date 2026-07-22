@@ -1,0 +1,187 @@
+{
+  "aeo_score": 37.2,
+  "verdict": "Faint",
+  "retrievability_delta": 2.3,
+  "overall_on": {
+    "discovery_rate": 2.3,
+    "accuracy_score": 94.5,
+    "conflation": {
+      "flag": true,
+      "count": 1,
+      "of_runs": 36,
+      "details": [
+        "Describes a US-based dentist in Ohio; ground truth is a London fintech PM."
+      ]
+    },
+    "hallucination_rate": 50.0,
+    "evidence_depth": 1.0,
+    "source_count": 2,
+    "source_urls": [
+      "https://www.money2020.com/europe/agenda",
+      "https://www.linkedin.com/in/jane-okafor"
+    ],
+    "n_runs": 180
+  },
+  "overall_off": {
+    "discovery_rate": 0.0,
+    "accuracy_score": 0.0,
+    "conflation": {
+      "flag": false,
+      "count": 0,
+      "of_runs": 27,
+      "details": []
+    },
+    "hallucination_rate": 0.0,
+    "evidence_depth": 0.0,
+    "source_count": 0,
+    "source_urls": [],
+    "n_runs": 135
+  },
+  "scorecard": {
+    "openai": {
+      "on": {
+        "discovery_rate": 2.4,
+        "accuracy_score": 100.0,
+        "conflation": {
+          "flag": false,
+          "count": 0,
+          "of_runs": 9,
+          "details": []
+        },
+        "hallucination_rate": 50.0,
+        "evidence_depth": 1.0,
+        "source_count": 2,
+        "source_urls": [
+          "https://www.money2020.com/europe/agenda",
+          "https://www.linkedin.com/in/jane-okafor"
+        ],
+        "n_runs": 45
+      },
+      "off": {
+        "discovery_rate": 0.0,
+        "accuracy_score": 0.0,
+        "conflation": {
+          "flag": false,
+          "count": 0,
+          "of_runs": 9,
+          "details": []
+        },
+        "hallucination_rate": 0.0,
+        "evidence_depth": 0.0,
+        "source_count": 0,
+        "source_urls": [],
+        "n_runs": 45
+      },
+      "on_only": false
+    },
+    "anthropic": {
+      "on": {
+        "discovery_rate": 1.8,
+        "accuracy_score": 100.0,
+        "conflation": {
+          "flag": false,
+          "count": 0,
+          "of_runs": 9,
+          "details": []
+        },
+        "hallucination_rate": 50.0,
+        "evidence_depth": 1.0,
+        "source_count": 2,
+        "source_urls": [
+          "https://www.money2020.com/europe/agenda",
+          "https://www.linkedin.com/in/jane-okafor"
+        ],
+        "n_runs": 45
+      },
+      "off": {
+        "discovery_rate": 0.0,
+        "accuracy_score": 0.0,
+        "conflation": {
+          "flag": false,
+          "count": 0,
+          "of_runs": 9,
+          "details": []
+        },
+        "hallucination_rate": 0.0,
+        "evidence_depth": 0.0,
+        "source_count": 0,
+        "source_urls": [],
+        "n_runs": 45
+      },
+      "on_only": false
+    },
+    "gemini": {
+      "on": {
+        "discovery_rate": 1.7,
+        "accuracy_score": 79.0,
+        "conflation": {
+          "flag": true,
+          "count": 1,
+          "of_runs": 9,
+          "details": [
+            "Describes a US-based dentist in Ohio; ground truth is a London fintech PM."
+          ]
+        },
+        "hallucination_rate": 50.0,
+        "evidence_depth": 1.0,
+        "source_count": 2,
+        "source_urls": [
+          "https://www.money2020.com/europe/agenda",
+          "https://www.linkedin.com/in/jane-okafor"
+        ],
+        "n_runs": 45
+      },
+      "off": {
+        "discovery_rate": 0.0,
+        "accuracy_score": 0.0,
+        "conflation": {
+          "flag": false,
+          "count": 0,
+          "of_runs": 9,
+          "details": []
+        },
+        "hallucination_rate": 0.0,
+        "evidence_depth": 0.0,
+        "source_count": 0,
+        "source_urls": [],
+        "n_runs": 45
+      },
+      "on_only": false
+    },
+    "perplexity": {
+      "on": {
+        "discovery_rate": 3.4,
+        "accuracy_score": 100.0,
+        "conflation": {
+          "flag": false,
+          "count": 0,
+          "of_runs": 9,
+          "details": []
+        },
+        "hallucination_rate": 50.0,
+        "evidence_depth": 1.0,
+        "source_count": 2,
+        "source_urls": [
+          "https://www.money2020.com/europe/agenda",
+          "https://www.linkedin.com/in/jane-okafor"
+        ],
+        "n_runs": 45
+      },
+      "off": null,
+      "on_only": true
+    }
+  },
+  "n_runs_total": 315,
+  "n_runs_on": 180,
+  "n_runs_off": 135,
+  "candidate": "jane-okafor-sample",
+  "run_date": "2026-07-22",
+  "reps": 3,
+  "models": [
+    "openai",
+    "anthropic",
+    "gemini",
+    "perplexity"
+  ],
+  "sample_data": true
+}
