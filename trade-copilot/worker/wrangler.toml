@@ -1,0 +1,11 @@
+name = "trade-copilot-cron"
+main = "cron-worker.js"
+compatibility_date = "2024-11-01"
+
+# Every minute. The worker itself filters to US market hours, so off-hours firings are free no-ops.
+[triggers]
+crons = ["* * * * *"]
+
+# Set with `wrangler secret put` — never commit these:
+#   CRON_SECRET  must match the app's CRON_SECRET
+#   TICK_URL     https://<your-app>.vercel.app/api/tick

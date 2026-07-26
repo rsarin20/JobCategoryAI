@@ -29,7 +29,31 @@ export interface EtParts {
   weekday: number;
 }
 
+/**
+ * Memo keyed by whole minutes.
+ *
+ * `Intl.formatToParts` costs microseconds, and the indicators call this once per bar per pass — a
+ * multi-session backtest makes tens of millions of calls, which dominated the run time before this
+ * cache existed. Bars land on exact minute boundaries, so only those are cached (a mid-minute
+ * `now` is computed fresh rather than snapping to the wrong second).
+ */
+const PARTS_CACHE = new Map<number, EtParts>();
+const PARTS_CACHE_LIMIT = 250_000;
+
 export function etParts(ms: number): EtParts {
+  if (ms % 60_000 === 0) {
+    const minute = ms / 60_000;
+    const cached = PARTS_CACHE.get(minute);
+    if (cached) return cached;
+    const computed = computeEtParts(ms);
+    if (PARTS_CACHE.size >= PARTS_CACHE_LIMIT) PARTS_CACHE.clear();
+    PARTS_CACHE.set(minute, computed);
+    return computed;
+  }
+  return computeEtParts(ms);
+}
+
+function computeEtParts(ms: number): EtParts {
   const parts = ET_FORMATTER.formatToParts(new Date(ms));
   const get = (type: string): number => Number(parts.find((p) => p.type === type)?.value ?? '0');
   const year = get('year');

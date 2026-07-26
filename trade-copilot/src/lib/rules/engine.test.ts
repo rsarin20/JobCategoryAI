@@ -20,8 +20,9 @@ const bars = buildDay([...chop(100, 0.2, 15), ...ramp(100, 100.15, 8), 100.3], {
   wick: 0.03,
   volume: [...new Array(23).fill(1000), 2600],
 }).bars;
-const features = computeFeatures('MSFT', bars);
-if (!features) throw new Error('fixture produced no features');
+const maybeFeatures = computeFeatures('MSFT', bars);
+if (!maybeFeatures) throw new Error('fixture produced no features');
+const features = maybeFeatures;
 
 function counters(overrides: Partial<DailyCounters> = {}): DailyCounters {
   return {

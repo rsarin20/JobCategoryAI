@@ -5,4 +5,4 @@ out/
 .env*.local
 *.tsbuildinfo
 next-env.d.ts
-/backtest-reports/
+# backtest-reports/ is committed: the report IS the setup validation record.

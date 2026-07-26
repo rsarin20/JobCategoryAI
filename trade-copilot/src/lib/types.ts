@@ -184,6 +184,12 @@ export interface Recommendation {
   chart: Bar[];
   /** Hypothetical outcome in R, filled in by the review pass / backtest. */
   realizedR?: number;
+  /**
+   * How the hypothetical trade ended. Kept separate from `validity`, which describes only whether
+   * the ticket is still actionable — a trade that ran to target and one that was stopped are both
+   * "no longer actionable", and conflating them would make the history log useless.
+   */
+  outcome?: 'target' | 'stop' | 'breakeven' | 'flat_at_close' | 'never_entered';
 }
 
 export interface DailyCounters {
