@@ -28,7 +28,9 @@ const SECRET_SUFFIXES = ['KEY', 'SECRET', 'TOKEN', 'PASSWORD'];
  * Called by the health route and by `getEnv()`, so a misconfigured deploy fails on first request
  * rather than silently shipping a key to browsers.
  */
-export function assertNoClientExposedSecrets(source: NodeJS.ProcessEnv = process.env): void {
+export function assertNoClientExposedSecrets(
+  source: Record<string, string | undefined> = process.env,
+): void {
   const leaked = Object.keys(source).filter((name) => {
     if (!name.startsWith('NEXT_PUBLIC_')) return false;
     return SECRET_SUFFIXES.some((suffix) => name.endsWith(`_${suffix}`) || name.endsWith(suffix));
