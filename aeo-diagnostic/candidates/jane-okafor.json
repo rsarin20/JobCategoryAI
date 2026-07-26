@@ -1,0 +1,14 @@
+{
+  "slug": "jane-okafor",
+  "name": "Jane Okafor",
+  "current_role": "Senior Product Manager",
+  "current_company": "Monzo",
+  "location": "London",
+  "domain": "payments / fintech PM",
+  "specialty": "real-time payments fraud systems",
+  "target_role": "Director of Product, fintech",
+  "claimed_achievement": "shipped a real-time fraud-scoring system",
+  "oss_or_public": "spoke at Money20/20 Europe 2024",
+  "known_aliases": ["J. Okafor"],
+  "ground_truth_notes": "Jane Okafor is a Senior Product Manager at Monzo (London) working on real-time payments fraud systems. She shipped Monzo's real-time fraud-scoring pipeline that scores transactions in under 50ms. She spoke at Money20/20 Europe 2024 on a panel about real-time fraud. Before Monzo she was a Product Manager at GoCardless (2019-2022). She has a BSc in Computer Science from the University of Manchester. She is NOT and has never been: a dentist, a US-based person, a man, over 40, an academic, or affiliated with Stripe, Revolut, or PayPal. This is a fictional example profile used as a reference candidate; do not treat matches to a real person as ground truth."
+}

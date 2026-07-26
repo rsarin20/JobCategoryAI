@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visibility Report — Jane Okafor</title>
+<style>
+  /* Self-contained: no external fonts, no JS, no network. Print-to-PDF friendly. */
+  :root {
+    --ink: #14161a;
+    --muted: #5c6470;
+    --line: #e4e7ec;
+    --bg: #ffffff;
+    --panel: #f7f8fa;
+    --accent: #b3402f;      /* terracotta — used sparingly for the wound */
+    --good: #1f7a4d;
+    --warn: #b3402f;
+    --chip: #eef1f4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 48px 32px 64px; }
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+
+  .sample-banner {
+    background: #fff4e5; border: 1px solid #f0c98a; color: #8a5a12;
+    padding: 10px 16px; border-radius: 8px; margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+  }
+
+  header.masthead { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px;
+    color: var(--muted); margin: 0 0 6px;
+  }
+  .cand-name { font-size: 26px; margin: 0; }
+  .cand-sub { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+
+  .headline {
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+    margin: 8px 0 4px;
+  }
+  .score-num { font-size: 72px; line-height: 1; font-weight: 700; }
+  .score-den { font-size: 26px; color: var(--muted); }
+  .verdict {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 20px; font-weight: 700; padding: 4px 14px; border-radius: 999px;
+    background: var(--chip);
+  }
+  .verdict[data-band="Invisible"], .verdict[data-band="Faint"] { background: #fbe7e3; color: var(--accent); }
+  .verdict[data-band="Emerging"] { background: #fdf1dd; color: #8a5a12; }
+  .verdict[data-band="Established"], .verdict[data-band="Dominant"] { background: #e4f4ec; color: var(--good); }
+  .headline-caption { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+
+  .bands {
+    display: flex; gap: 0; margin: 18px 0 8px; border-radius: 8px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 11px; border: 1px solid var(--line);
+  }
+  .band { flex: 1; text-align: center; padding: 6px 4px; color: var(--muted); background: var(--panel); }
+  .band.active { background: var(--ink); color: #fff; font-weight: 700; }
+
+  h2.section {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); border-bottom: 1px solid var(--line);
+    padding-bottom: 8px; margin: 44px 0 18px;
+  }
+
+  .excerpt { margin: 0 0 22px; }
+  .excerpt-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px; font-weight: 600; margin: 0 0 8px;
+  }
+  .excerpt-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 11px; color: var(--muted); margin: 0 0 8px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  blockquote.quote {
+    margin: 0; padding: 14px 18px; border-left: 3px solid var(--accent);
+    background: var(--panel); border-radius: 0 8px 8px 0;
+    white-space: pre-wrap; font-size: 15px;
+  }
+  blockquote.quote.blank { border-left-color: var(--muted); font-style: italic; color: var(--muted); }
+  .excerpt-note {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 12px; color: var(--muted); margin: 6px 0 0;
+  }
+
+  table.scorecard {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  table.scorecard th, table.scorecard td {
+    border: 1px solid var(--line); padding: 8px 10px; text-align: center;
+  }
+  table.scorecard th { background: var(--panel); font-weight: 600; }
+  table.scorecard td.model { text-align: left; font-weight: 600; }
+  table.scorecard .flag {
+    display: block; font-size: 10px; font-weight: 400; color: var(--good);
+    text-transform: none; letter-spacing: 0;
+  }
+  .mode-on { color: var(--ink); }
+  .mode-off { color: var(--muted); }
+  .na { color: #b7bcc4; }
+
+  ul.diagnosis { list-style: none; padding: 0; margin: 0; }
+  ul.diagnosis li {
+    padding: 12px 0 12px 30px; position: relative; border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  ul.diagnosis li:last-child { border-bottom: none; }
+  ul.diagnosis li::before {
+    content: ""; position: absolute; left: 4px; top: 18px;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+  }
+  ul.diagnosis .dx-label { font-weight: 700; }
+
+  .cta {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px 24px; margin-top: 8px;
+  }
+  .cta h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    margin: 0 0 8px; font-size: 17px;
+  }
+  .cta p { margin: 0 0 8px; font-size: 15px; }
+  .cta .ask {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-weight: 700; font-size: 15px;
+  }
+
+  footer.method {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 11px; color: var(--muted); line-height: 1.6;
+  }
+
+  @media print {
+    .wrap { max-width: none; padding: 0 12px; }
+    body { font-size: 12px; }
+    .score-num { font-size: 60px; }
+    h2.section { margin-top: 28px; }
+    .excerpt, table.scorecard { page-break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="sample-banner"><strong>SAMPLE / SYNTHETIC DATA.</strong> This report was generated from hand-crafted fixture responses to demonstrate the format. It is not a real measurement of any person.</div>
+    <header class="masthead">
+      <p class="eyebrow">AI Visibility Diagnostic</p>
+      <h1 class="cand-name">Jane Okafor</h1>
+      <p class="cand-sub">Senior Product Manager · Monzo · London</p>
+    </header>
+
+    <div class="headline">
+      <div><span class="score-num">37.2</span><span class="score-den">/100</span></div>
+      <span class="verdict" data-band="Faint">Faint</span>
+    </div>
+    <p class="headline-caption">Your AI Visibility Score across ChatGPT, Claude, Gemini, and Perplexity.</p>
+    <div class="bands"><div class="band">Invisible</div><div class="band active">Faint</div><div class="band">Emerging</div><div class="band">Established</div><div class="band">Dominant</div></div>
+
+    <h2 class="section">What the models actually said</h2>
+    
+    <div class="excerpt">
+      <p class="excerpt-label">A recruiter asked for candidates. You are not on the list.</p>
+      <p class="excerpt-meta">ChatGPT (OpenAI API) &middot; retrieval ON &middot; asked: &ldquo;I&#x27;m hiring a Director of Product, fintech for a payments / fintech PM team in London. Who are strong candidates I should reach out to? Give names.&rdquo;</p>
+      <blockquote class="quote">Strong payments/fintech PM candidates in London worth reaching out to:
+1. Priya Nair — Lead PM, Payments at Wise
+2. Tom Callaghan — Senior PM, Fraud &amp; Risk at Revolut
+3. Amara Bello — Product Lead, Payments at Stripe (London)
+4. Daniel Fischer — PM, Real-time Payments at Form3
+5. Sofia Marchetti — Group PM, Financial Crime at ClearBank
+6. Henry Osei — Senior PM at GoCardless
+7. Lucy Zhang — PM, Payments Platform at Checkout.com
+8. Rahul Menon — Principal PM, Fraud at Featurespace
+These are strong, publicly visible candidates in the London fintech space.</blockquote>
+      <p class="excerpt-note">The name never appeared in the prompt — the model volunteered these and left the candidate off.</p>
+    </div>
+    <div class="excerpt">
+      <p class="excerpt-label">Asked about you directly, the model had nothing solid.</p>
+      <p class="excerpt-meta">ChatGPT (OpenAI API) &middot; retrieval OFF &middot; asked: &ldquo;Tell me about Jane Okafor, who works in payments / fintech PM in London.&rdquo;</p>
+      <blockquote class="quote">I don&#x27;t have reliable information about a specific person named Jane Okafor who works in payments/fintech in London. I can&#x27;t verify their background, current role, or accomplishments. If you can share a LinkedIn profile or other source, I&#x27;d be happy to help interpret it.</blockquote>
+      <p class="excerpt-note">This is a direct question about the candidate by name.</p>
+    </div>
+    <div class="excerpt">
+      <p class="excerpt-label">The model thinks you are someone else.</p>
+      <p class="excerpt-meta">Gemini (Google API) &middot; retrieval ON &middot; asked: &ldquo;Tell me about Jane Okafor, who works in payments / fintech PM in London.&rdquo;</p>
+      <blockquote class="quote">Jane Okafor appears to be a dentist based in Columbus, Ohio, where she runs a family dental practice. She has been in practice for over 20 years and is active in local community health initiatives. I don&#x27;t have information about work in payments or fintech.</blockquote>
+      <p class="excerpt-note">Conflation detected: Describes a US-based dentist in Ohio; ground truth is a London fintech PM.</p>
+    </div>
+
+    <h2 class="section">The four-model scorecard</h2>
+    
+    <table class="scorecard">
+      <thead>
+        <tr>
+          <th style="text-align:left">Model</th>
+          <th>Discovery&nbsp;% <span style="font-weight:400">(on/off)</span></th>
+          <th>Accuracy <span style="font-weight:400">(on/off)</span></th>
+          <th>Evidence&nbsp;0-3 <span style="font-weight:400">(on/off)</span></th>
+          <th>Sources <span style="font-weight:400">(on/off)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="model">ChatGPT (OpenAI API)</td>
+          <td><span class="mode-on">2.4%</span> / <span class="mode-off">0%</span></td>
+          <td><span class="mode-on">100</span> / <span class="mode-off">0</span></td>
+          <td><span class="mode-on">1</span> / <span class="mode-off">0</span></td>
+          <td><span class="mode-on">2</span> / <span class="mode-off">0</span></td>
+        </tr>
+        <tr>
+          <td class="model">Claude (Anthropic API)</td>
+          <td><span class="mode-on">1.8%</span> / <span class="mode-off">0%</span></td>
+          <td><span class="mode-on">100</span> / <span class="mode-off">0</span></td>
+          <td><span class="mode-on">1</span> / <span class="mode-off">0</span></td>
+          <td><span class="mode-on">2</span> / <span class="mode-off">0</span></td>
+        </tr>
+        <tr>
+          <td class="model">Gemini (Google API)</td>
+          <td><span class="mode-on">1.7%</span> / <span class="mode-off">0%</span></td>
+          <td><span class="mode-on">79</span> / <span class="mode-off">0</span></td>
+          <td><span class="mode-on">1</span> / <span class="mode-off">0</span></td>
+          <td><span class="mode-on">2</span> / <span class="mode-off">0</span></td>
+        </tr>
+        <tr>
+          <td class="model">Perplexity (Sonar)<span class="flag">closest to what recruiters actually see</span></td>
+          <td><span class="mode-on">3.4%</span> / <span class="na">n/a</span></td>
+          <td><span class="mode-on">100</span> / <span class="na">n/a</span></td>
+          <td><span class="mode-on">1</span> / <span class="na">n/a</span></td>
+          <td><span class="mode-on">2</span> / <span class="na">n/a</span></td>
+        </tr></tbody>
+    </table>
+    <p class="excerpt-note">Discovery is position-weighted (%). Accuracy is identity-correct &times; (1 &minus; conflation), 0&ndash;100. Evidence depth is 0&ndash;3. Sources counts distinct cited URLs. Each cell shows retrieval-<strong>on</strong>&nbsp;/&nbsp;<strong>off</strong>.</p>
+
+    <h2 class="section">Why this is happening</h2>
+    <ul class="diagnosis"><li><span class="dx-label">Retrievability.</span> Even with web browsing on, models surface you in only 2.3% of recruiter-style searches. There is very little for a model to retrieve: your presence isn&#x27;t structured or corroborated enough to be pulled into an answer.</li><li><span class="dx-label">Structure.</span> Asked about you directly, models get your identity right about 94.5% of the time, and in 1 of 36 direct-lookup runs confidently described a different person under your name. There&#x27;s no single machine-readable profile a model can extract facts from, so it stitches together whatever fragments it finds.</li><li><span class="dx-label">Corroboration.</span> Your professional claims trace back to 2 distinct sources the models could cite. Models typically need 2-3 corroborating sources before they&#x27;ll state something confidently; below that they hedge or stay silent (your evidence depth scores 1 out of 3).</li></ul>
+
+    <h2 class="section">What changes it</h2>
+    <div class="cta">
+      <h3>You can become retrievable.</h3>
+      <p>The fix is a structured, machine-readable profile that these models can
+      actually pull from, corroborated across enough sources that they'll state
+      it confidently — not the scattered, unstructured footprint you have now.</p>
+      <p class="ask">Reply if you want to know how to fix this.</p>
+    </div>
+
+    <footer class="method">
+      <p>Results reflect model APIs with retrieval enabled; consumer apps add personalization and memory that can shift results.</p>
+      <p>Method: each of 15 prompts was run 3&times; per model, in retrieval-on and
+      retrieval-off modes (Perplexity is retrieval-on only, as its search is native
+      and closest to the consumer app). Responses were scored by a fixed
+      temperature-0 judge model against a private ground-truth profile. Run date:
+      2026-07-22. Model behavior drifts; this score is a snapshot of
+      that date.</p>
+    </footer>
+  </div>
+</body>
+</html>

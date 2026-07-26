@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Per-candidate run outputs are real measurements of real people — do not commit
+# them. The one exception is the committed synthetic reference report.
+out/*
+!out/jane-okafor-sample/

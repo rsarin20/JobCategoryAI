@@ -1,0 +1,11 @@
+# AEO-for-People diagnostic tool dependencies.
+# Pin ranges are intentionally loose; verify provider SDK surfaces against
+# current docs at build time (the runners are the only provider-specific code).
+
+openai>=1.40.0          # OpenAI Responses API + used as the Perplexity client (base_url override)
+anthropic>=0.40.0       # Anthropic Messages API + web_search server tool; also the default judge
+google-genai>=0.3.0     # Gemini (the `google-genai` SDK: `from google import genai`)
+
+# Standard library only for everything else (asyncio, json, hashlib, argparse).
+# python-dotenv is optional if you prefer loading .env in-process:
+# python-dotenv>=1.0.0
