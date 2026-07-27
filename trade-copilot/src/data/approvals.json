@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-26T23:23:34.950Z",
+  "generatedAt": "2026-07-27T12:40:02.039Z",
   "symbol": "MSFT",
   "targetR": 3,
-  "sessions": 25,
+  "sessions": 3,
   "approved": {
     "opening_range_breakout": false,
     "vwap_reclaim": false,
@@ -10,19 +10,19 @@
   },
   "stats": {
     "opening_range_breakout": {
-      "trades": 2,
-      "expectancyR": -1.05,
+      "trades": 0,
+      "expectancyR": 0,
       "targetHitRate": 0
     },
     "vwap_reclaim": {
-      "trades": 1,
-      "expectancyR": -1.043,
+      "trades": 0,
+      "expectancyR": 0,
       "targetHitRate": 0
     },
     "ema_pullback_continuation": {
-      "trades": 5,
-      "expectancyR": 0.314,
-      "targetHitRate": 0.2
+      "trades": 3,
+      "expectancyR": 0.648,
+      "targetHitRate": 0.333
     }
   }
 }

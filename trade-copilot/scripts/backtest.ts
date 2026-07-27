@@ -4,11 +4,12 @@
  *   npm run backtest -- --symbol MSFT --days 30            # live Alpaca history (needs keys)
  *   npm run backtest -- --symbol SPY --days 30 --target-r 2
  *   npm run backtest -- --synthetic --sessions 40          # deterministic synthetic tape, no keys
+ *   npm run backtest -- --bars fixtures/real-bars.json     # pre-fetched bars (see convert-ibkr.ts)
  *
  * Writes a markdown report to backtest-reports/ and updates src/data/approvals.json, which is what
  * the dashboard reads to decide whether a setup may render.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AlpacaMarketData } from '../src/lib/marketdata/alpaca';
@@ -28,6 +29,8 @@ interface Args {
   targetR?: number;
   synthetic: boolean;
   seed: number;
+  /** Path to a pre-fetched `{ SYMBOL: Bar[] }` file, for providers without a REST client here. */
+  barsFile?: string;
 }
 
 function parseArgs(argv: string[]): Args {
@@ -42,10 +45,19 @@ function parseArgs(argv: string[]): Args {
     targetR: get('--target-r') ? Number(get('--target-r')) : undefined,
     synthetic: argv.includes('--synthetic'),
     seed: Number(get('--seed') ?? 42),
+    barsFile: get('--bars'),
   };
 }
 
 async function loadBars(args: Args): Promise<Record<string, Bar[]>> {
+  if (args.barsFile) {
+    const bars = JSON.parse(readFileSync(args.barsFile, 'utf8')) as Record<string, Bar[]>;
+    for (const [symbol, series] of Object.entries(bars)) {
+      console.log(`${symbol}: ${series.length} bars from ${args.barsFile}`);
+    }
+    return bars;
+  }
+
   const key = process.env.ALPACA_KEY;
   const secret = process.env.ALPACA_SECRET;
 

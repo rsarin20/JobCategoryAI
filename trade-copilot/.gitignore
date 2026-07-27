@@ -6,3 +6,6 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 # backtest-reports/ is committed: the report IS the setup validation record.
+
+# Vendor market data is not redistributed; regenerate via scripts/convert-ibkr.ts
+fixtures/
