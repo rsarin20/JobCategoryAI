@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+/**
+ * Colour discipline (from the UI spec) — nothing else gets a colour:
+ *   green = long / reward
+ *   red   = short / risk / blocked
+ *   amber = caution / stale
+ * Everything else lives on the neutral ramp so the eye goes straight to the decision.
+ */
+@theme {
+  --color-ink-950: #08090c;
+  --color-ink-900: #0d0f14;
+  --color-ink-800: #14171e;
+  --color-ink-700: #1d212b;
+  --color-ink-600: #2a2f3c;
+  --color-ink-400: #6b7280;
+  --color-ink-200: #b6bcc8;
+  --color-ink-50: #eef1f6;
+
+  --color-long-500: #17b877;
+  --color-long-400: #2ee59a;
+  --color-short-500: #e5484d;
+  --color-short-400: #ff6369;
+  --color-warn-500: #d99a2b;
+  --color-warn-400: #f5b544;
+
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers that get copied into a broker are never allowed to shift width mid-update. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
